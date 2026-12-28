@@ -1,5 +1,6 @@
 package io.github.aortben.saucedemo.pages;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -39,5 +40,10 @@ public abstract class BasePage {
     /** La web marca sus elementos con data-test, más estable que las clases CSS. */
     protected static By dataTest(String value) {
         return By.cssSelector("[data-test='" + value + "']");
+    }
+
+    /** "Total: $32.39" pasa a 32.39. BigDecimal evita los errores de redondeo de double. */
+    protected static BigDecimal money(String label) {
+        return new BigDecimal(label.substring(label.indexOf('$') + 1));
     }
 }
