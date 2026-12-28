@@ -13,7 +13,7 @@ class LoginTest extends BaseTest {
     @Test
     @DisplayName("Un usuario válido entra en el catálogo")
     void validUserReachesInventory() {
-        var inventory = loginPage.loginAs(STANDARD_USER, PASSWORD);
+        var inventory = loginPage.loginAs(USER, PASSWORD);
 
         assertThat(inventory.title()).isEqualTo("Products");
     }
@@ -43,7 +43,7 @@ class LoginTest extends BaseTest {
     @Test
     @DisplayName("Cerrar sesión impide volver al catálogo")
     void logoutEndsSession() {
-        loginPage.loginAs(STANDARD_USER, PASSWORD).logout();
+        loginPage.loginAs(USER, PASSWORD).logout();
         driver.get("https://www.saucedemo.com/inventory.html");
 
         assertThat(loginPage.errorMessage()).contains("when you are logged in");

@@ -15,7 +15,7 @@ class InventoryTest extends BaseTest {
 
     @BeforeEach
     void login() {
-        inventory = loginPage.loginAs(STANDARD_USER, PASSWORD);
+        inventory = loginPage.loginAs(USER, PASSWORD);
     }
 
     @Test

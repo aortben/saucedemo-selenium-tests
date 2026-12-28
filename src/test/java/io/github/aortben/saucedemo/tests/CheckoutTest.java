@@ -17,7 +17,7 @@ class CheckoutTest extends BaseTest {
 
     @BeforeEach
     void startCheckout() {
-        checkout = loginPage.loginAs(STANDARD_USER, PASSWORD)
+        checkout = loginPage.loginAs(USER, PASSWORD)
                 .addToCart("Sauce Labs Backpack")
                 .addToCart("Sauce Labs Bike Light")
                 .openCart()
